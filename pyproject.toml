@@ -1,0 +1,9 @@
+[project]
+name = "agente-facturas"
+version = "0.1.0"
+description = "Lee facturas en PDF con GPT, las valida y las deja listas para que una persona apruebe"
+requires-python = ">=3.12"
+dependencies = ["openai", "fastapi", "uvicorn", "pypdfium2", "pillow", "fpdf2", "httpx"]
+
+[dependency-groups]
+dev = []

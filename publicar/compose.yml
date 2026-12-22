@@ -1,0 +1,31 @@
+# Demo pública + su propio n8n, aislados del resto del servidor. n8n no abre ningún puerto.
+name: agente-facturas
+services:
+  app:
+    build: { context: .., dockerfile: publicar/Dockerfile }
+    restart: unless-stopped
+    ports: ["127.0.0.1:3030:8796"]
+    env_file: [{ path: ../.env, required: false }]
+    environment: { N8N_URL: "http://n8n:5678" }
+    volumes: ["datos:/app/datos"]
+    mem_limit: 700m
+    cpus: 1
+    security_opt: ["no-new-privileges:true"]
+    logging: { options: { max-size: 5m, max-file: "2" } }
+  n8n:
+    image: n8nio/n8n:2.50.17
+    restart: unless-stopped
+    environment:
+      WEBHOOK_URL: http://n8n:5678/
+      GENERIC_TIMEZONE: America/Bogota
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: 96
+    volumes: ["n8n:/home/node/.n8n", "./flujo.json:/flujo.json:ro"]
+    mem_limit: 900m
+    cpus: 1
+    security_opt: ["no-new-privileges:true"]
+    logging: { options: { max-size: 5m, max-file: "2" } }
+volumes: { datos: {}, n8n: {} }

@@ -1,0 +1,620 @@
+{
+ "id": "facturasAgente01",
+ "name": "Agente de facturas",
+ "nodes": [
+  {
+   "id": "859bba28-c5b8-445d-80ab-b1a0cf06e9ad",
+   "name": "Decisión aprobada",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "facturas-decision",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "webhookId": "a3d7e934-32f6-49e1-999e-1f6356a9fb9b"
+  },
+  {
+   "id": "166c3052-8d9a-4947-b145-a3a25b9af1bc",
+   "name": "Datos",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    220,
+    300
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "4296326c-01c0-445b-9615-7a012863878b",
+       "name": "agente",
+       "value": "http://app:8796",
+       "type": "string"
+      },
+      {
+       "id": "44ea1e25-2065-4411-8467-74fbc838546d",
+       "name": "token",
+       "value": "={{ $json.body.token }}",
+       "type": "string"
+      },
+      {
+       "id": "25f65bce-0781-4380-8e1d-a2b7ad28a3be",
+       "name": "accion",
+       "value": "={{ $json.body.accion }}",
+       "type": "string"
+      },
+      {
+       "id": "0ed1135e-fc1d-485c-87d4-c30677984d16",
+       "name": "proveedor",
+       "value": "={{ $json.body.proveedor ?? 'el proveedor' }}",
+       "type": "string"
+      },
+      {
+       "id": "9384109f-e3b5-4f27-9498-750848e1691a",
+       "name": "numero",
+       "value": "={{ $json.body.numero ?? 'sin número' }}",
+       "type": "string"
+      },
+      {
+       "id": "2f6d2ce6-c16a-4efb-9782-72a1cfd85ca3",
+       "name": "vence",
+       "value": "={{ $json.body.vence ?? '' }}",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "9538501f-6ebe-4dbc-9ff8-9e2d59a31fd9",
+   "name": "¿Qué se decidió?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.4,
+   "position": [
+    440,
+    280
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "ca5eaaf9-ff9b-4a06-98c9-743d8c7003cf",
+          "leftValue": "={{ $json.accion }}",
+          "rightValue": "pagar",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Pagar"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "4865afd1-fda3-4b4c-9237-c07329102e1f",
+          "leftValue": "={{ $json.accion }}",
+          "rightValue": "escribir",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Escribir"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "ba93443d-088f-4af2-ab0a-8bab5feb2bbb",
+          "leftValue": "={{ $json.accion }}",
+          "rightValue": "rechazar",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Rechazar"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Otra"
+    }
+   }
+  },
+  {
+   "id": "a8c11775-7504-49d6-ab44-5050f79435f1",
+   "name": "Elegir día de pago",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    700,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// Dos días antes de vencer, nunca en fin de semana ni en el pasado.\nconst { vence } = $input.first().json;\nconst hoy = DateTime.now().setZone('America/Bogota').startOf('day');\nlet dia = vence ? DateTime.fromISO(vence, { zone: 'America/Bogota' }).minus({ days: 2 }) : hoy;\nwhile (dia.weekday > 5) dia = dia.minus({ days: 1 });\nif (dia < hoy) dia = hoy;\nwhile (dia.weekday > 5) dia = dia.plus({ days: 1 });\nreturn [{ json: { dia: dia.setLocale('es').toFormat(\"cccc d 'de' LLLL\") } }];"
+   }
+  },
+  {
+   "id": "c26b918e-58c8-48d4-a8ee-68de6edb946b",
+   "name": "Programar el pago",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.4,
+   "position": [
+    940,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Datos').first().json.agente }}/api/n8n/paso",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { token: $('Datos').first().json.token, paso: 'pago', texto: 'Pago programado para el ' + $json.dia + '.' } }}",
+    "options": {
+     "timeout": 15000
+    }
+   },
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "a2d40a8e-3786-4ca1-a80f-4dc954f43fee",
+   "name": "Avisar a tesorería",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.4,
+   "position": [
+    1180,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Datos').first().json.agente }}/api/n8n/paso",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { token: $('Datos').first().json.token, paso: 'tesoreria', texto: 'Tesorería avisada: ' + $('Datos').first().json.proveedor + ', factura ' + $('Datos').first().json.numero + '.' } }}",
+    "options": {
+     "timeout": 15000
+    }
+   },
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "b387de72-2305-416c-8d87-0827e4f7800f",
+   "name": "Enviar el correo",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.4,
+   "position": [
+    700,
+    260
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Datos').first().json.agente }}/api/n8n/paso",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { token: $('Datos').first().json.token, paso: 'correo', texto: 'Correo entregado. Espero respuesta hasta por 3 días.', reanudar: $execution.resumeUrl } }}",
+    "options": {
+     "timeout": 15000
+    }
+   },
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "addf3c2b-1d55-404e-9b23-dfb1ebd4716c",
+   "name": "Esperar respuesta",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    940,
+    260
+   ],
+   "parameters": {
+    "resume": "webhook",
+    "httpMethod": "POST",
+    "limitWaitTime": true,
+    "limitType": "afterTimeInterval",
+    "resumeAmount": 3,
+    "resumeUnit": "days",
+    "options": {}
+   },
+   "webhookId": "b9fba3e1-c770-46e9-8904-dee4c8ef2ab5"
+  },
+  {
+   "id": "808350be-6f02-4501-8292-8e3d5952d0bc",
+   "name": "¿Contestó?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1180,
+    260
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "ff222f2d-5b15-43ed-97b5-1f8e2993e695",
+       "leftValue": "={{ $json.body?.respondio === true }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "011d8f27-cf4b-4968-89c6-b99b5c687fe4",
+   "name": "Despertar al agente",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.4,
+   "position": [
+    1420,
+    160
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Datos').first().json.agente }}/api/n8n/paso",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { token: $('Datos').first().json.token, paso: 'despertar', texto: '' } }}",
+    "options": {
+     "timeout": 15000
+    }
+   },
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "b0987c63-c4ec-44d9-b849-ce9d4590f3b6",
+   "name": "Avisar que no contestó",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.4,
+   "position": [
+    1420,
+    360
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Datos').first().json.agente }}/api/n8n/paso",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { token: $('Datos').first().json.token, paso: 'silencio', texto: 'Pasaron 3 días sin respuesta. Mejor llámalos.' } }}",
+    "options": {
+     "timeout": 15000
+    }
+   },
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "1d6c560b-fcdc-41e4-932f-155294f4c3c4",
+   "name": "Archivar la factura",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.4,
+   "position": [
+    700,
+    520
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Datos').first().json.agente }}/api/n8n/paso",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { token: $('Datos').first().json.token, paso: 'archivo', texto: 'Factura archivada. No se va a pagar.' } }}",
+    "options": {
+     "timeout": 15000
+    }
+   },
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "a9be5722-4ec5-4d1f-9e3f-da503523e4e0",
+   "name": "Avisar al proveedor",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.4,
+   "position": [
+    940,
+    520
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Datos').first().json.agente }}/api/n8n/paso",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { token: $('Datos').first().json.token, paso: 'aviso', texto: 'Le avisé a ' + $('Datos').first().json.proveedor + ' que fue rechazada.' } }}",
+    "options": {
+     "timeout": 15000
+    }
+   },
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "d1dfa777-1f08-4ebe-bcf0-f3a1e0a731ae",
+   "name": "Falló un paso",
+   "type": "n8n-nodes-base.stopAndError",
+   "typeVersion": 1,
+   "position": [
+    1420,
+    680
+   ],
+   "parameters": {
+    "errorType": "errorMessage",
+    "errorMessage": "={{ 'No pude avisarle al agente: ' + ($json.error?.message ?? 'decisión desconocida') }}"
+   }
+  }
+ ],
+ "connections": {
+  "Decisión aprobada": {
+   "main": [
+    [
+     {
+      "node": "Datos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Datos": {
+   "main": [
+    [
+     {
+      "node": "¿Qué se decidió?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Programar el pago": {
+   "main": [
+    [
+     {
+      "node": "Avisar a tesorería",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Falló un paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Avisar a tesorería": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Falló un paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar el correo": {
+   "main": [
+    [
+     {
+      "node": "Esperar respuesta",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Falló un paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Despertar al agente": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Falló un paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Avisar que no contestó": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Falló un paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Archivar la factura": {
+   "main": [
+    [
+     {
+      "node": "Avisar al proveedor",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Falló un paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Avisar al proveedor": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Falló un paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Qué se decidió?": {
+   "main": [
+    [
+     {
+      "node": "Elegir día de pago",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Enviar el correo",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Archivar la factura",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Falló un paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Elegir día de pago": {
+   "main": [
+    [
+     {
+      "node": "Programar el pago",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar respuesta": {
+   "main": [
+    [
+     {
+      "node": "¿Contestó?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Contestó?": {
+   "main": [
+    [
+     {
+      "node": "Despertar al agente",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Avisar que no contestó",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Bogota"
+ },
+ "active": false
+}

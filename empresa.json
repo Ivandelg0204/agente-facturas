@@ -1,0 +1,198 @@
+{
+ "proveedores": {
+  "999100201": {
+   "clave": "cafe",
+   "nombre": "Tostadora El Mirador",
+   "desde": 2021,
+   "correo": "cartera@elmirador.example"
+  },
+  "999100302": {
+   "clave": "papel",
+   "nombre": "Papelería Punto y Coma",
+   "desde": 2019,
+   "correo": "facturas@puntoycoma.example"
+  },
+  "999100403": {
+   "clave": "nube",
+   "nombre": "Servidores Nimbo",
+   "desde": 2023,
+   "correo": "cobros@nimbo.example"
+  },
+  "999100504": {
+   "clave": "aseo",
+   "nombre": "Aseo Brillante",
+   "desde": 2020,
+   "correo": "admin@aseobrillante.example"
+  },
+  "999100605": {
+   "clave": "taller",
+   "nombre": "Taller Tres Tuercas",
+   "desde": 2022,
+   "correo": "taller@trestuercas.example"
+  },
+  "999100706": {
+   "clave": "flete",
+   "nombre": "Fletes La Ruta",
+   "desde": 2024,
+   "correo": "cuentas@laruta.example"
+  }
+ },
+ "ordenes": [
+  {
+   "numero": "OC-118",
+   "nit": "999100201",
+   "lineas": [
+    {
+     "descripcion": "Café en grano, libra",
+     "cantidad": 40,
+     "precio_unitario": 32000
+    },
+    {
+     "descripcion": "Filtros de papel, caja",
+     "cantidad": 6,
+     "precio_unitario": 18500
+    }
+   ]
+  },
+  {
+   "numero": "OC-121",
+   "nit": "999100302",
+   "lineas": [
+    {
+     "descripcion": "Resma carta",
+     "cantidad": 25,
+     "precio_unitario": 17900
+    },
+    {
+     "descripcion": "Tóner negro",
+     "cantidad": 2,
+     "precio_unitario": 214000
+    },
+    {
+     "descripcion": "Carpetas colgantes",
+     "cantidad": 50,
+     "precio_unitario": 2300
+    }
+   ]
+  },
+  {
+   "numero": "OC-124",
+   "nit": "999100403",
+   "lineas": [
+    {
+     "descripcion": "Servidor virtual, mes",
+     "cantidad": 2,
+     "precio_unitario": 189900
+    },
+    {
+     "descripcion": "Copia de seguridad, mes",
+     "cantidad": 2,
+     "precio_unitario": 45000
+    }
+   ]
+  },
+  {
+   "numero": "OC-126",
+   "nit": "999100504",
+   "lineas": [
+    {
+     "descripcion": "Jabón industrial, galón",
+     "cantidad": 12,
+     "precio_unitario": 38000
+    },
+    {
+     "descripcion": "Servicio de limpieza, día",
+     "cantidad": 4,
+     "precio_unitario": 120000
+    }
+   ]
+  },
+  {
+   "numero": "OC-129",
+   "nit": "999100201",
+   "lineas": [
+    {
+     "descripcion": "Taller de barismo, persona",
+     "cantidad": 8,
+     "precio_unitario": 95000
+    }
+   ]
+  },
+  {
+   "numero": "OC-131",
+   "nit": "999100605",
+   "lineas": [
+    {
+     "descripcion": "Cambio de aceite",
+     "cantidad": 2,
+     "precio_unitario": 165000
+    },
+    {
+     "descripcion": "Alineación",
+     "cantidad": 1,
+     "precio_unitario": 90000
+    }
+   ]
+  },
+  {
+   "numero": "OC-133",
+   "nit": "999100706",
+   "lineas": [
+    {
+     "descripcion": "Envío Bucaramanga a Bogotá",
+     "cantidad": 5,
+     "precio_unitario": 210000
+    },
+    {
+     "descripcion": "Embalaje",
+     "cantidad": 5,
+     "precio_unitario": 25000
+    }
+   ]
+  },
+  {
+   "numero": "OC-135",
+   "nit": "999100302",
+   "lineas": [
+    {
+     "descripcion": "Marcadores, caja",
+     "cantidad": 10,
+     "precio_unitario": 27500
+    }
+   ]
+  },
+  {
+   "numero": "OC-136",
+   "nit": "999100605",
+   "lineas": [
+    {
+     "descripcion": "Revisión general",
+     "cantidad": 1,
+     "precio_unitario": 240000
+    }
+   ]
+  },
+  {
+   "numero": "OC-138",
+   "nit": "999100403",
+   "lineas": [
+    {
+     "descripcion": "Dominio, año",
+     "cantidad": 2,
+     "precio_unitario": 68000
+    }
+   ]
+  },
+  {
+   "numero": "OC-140",
+   "nit": "999100706",
+   "lineas": [
+    {
+     "descripcion": "Envío local",
+     "cantidad": 14,
+     "precio_unitario": 12500
+    }
+   ]
+  }
+ ]
+}

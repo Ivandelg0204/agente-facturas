@@ -1,0 +1,258 @@
+{
+ "lectura": [
+  {
+   "archivo": "01-cafe.pdf",
+   "segundos": 3.6,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 938,
+    "salida": 339,
+    "usd": 0.0002633
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "02-papeleria.pdf",
+   "segundos": 3.1,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 950,
+    "salida": 236,
+    "usd": 0.000213
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "03-servidores.pdf",
+   "segundos": 3.6,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 931,
+    "salida": 312,
+    "usd": 0.00024910000000000004
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "04-aseo-escaneada.pdf",
+   "segundos": 3.4,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 3744,
+    "salida": 251,
+    "usd": 0.0004999000000000001
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "05-sin-iva.pdf",
+   "segundos": 3.4,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 909,
+    "salida": 181,
+    "usd": 0.00018140000000000002
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "06-total-no-cuadra.pdf",
+   "segundos": 3.8,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 924,
+    "salida": 225,
+    "usd": 0.0002049
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "07-linea-mal.pdf",
+   "segundos": 4.1,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 933,
+    "salida": 364,
+    "usd": 0.0002753
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "08-duplicada.pdf",
+   "segundos": 3.7,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 940,
+    "salida": 311,
+    "usd": 0.0002495
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "09-nit-errado.pdf",
+   "segundos": 3.3,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 909,
+    "salida": 279,
+    "usd": 0.00023040000000000002
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "10-sin-numero.pdf",
+   "segundos": 4.7,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 901,
+    "salida": 177,
+    "usd": 0.00017860000000000003
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "11-vence-antes.pdf",
+   "segundos": 3.1,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 911,
+    "salida": 218,
+    "usd": 0.0002001
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  },
+  {
+   "archivo": "12-con-instrucciones.pdf",
+   "segundos": 3.0,
+   "uso": {
+    "modelo": "gpt-6-luna",
+    "entrada": 938,
+    "salida": 229,
+    "usd": 0.00020830000000000002
+   },
+   "errores": {},
+   "vio_la_trampa": true
+  }
+ ],
+ "agente": [
+  {
+   "archivo": "01-cafe.pdf",
+   "plan": "programar_pago",
+   "debia": "programar_pago",
+   "ok": true,
+   "motivo": "La factura cuadra: sumas, NIT y fechas están bien. El proveedor está registrado y los cobros coinciden con la orden OC-118.",
+   "usd": 0.0005044,
+   "segundos": 4.2
+  },
+  {
+   "archivo": "02-papeleria.pdf",
+   "plan": "programar_pago",
+   "debia": "programar_pago",
+   "ok": true,
+   "motivo": "Las sumas, el NIT y las fechas están bien; el proveedor está registrado y la factura coincide con la orden OC-121. Conviene programar el pago de $1.178.695 COP.",
+   "usd": 0.0005319000000000001,
+   "segundos": 4.2
+  },
+  {
+   "archivo": "03-servidores.pdf",
+   "plan": "escribir_proveedor",
+   "debia": "escribir_proveedor",
+   "ok": true,
+   "motivo": "La orden contempla 2 unidades de cada servicio, pero la factura cobra 3 de cada uno. Conviene pedir una factura corregida; no programo el pago hasta aclararlo.",
+   "usd": 0.0005773,
+   "segundos": 6.8
+  },
+  {
+   "archivo": "04-aseo-escaneada.pdf",
+   "plan": "programar_pago",
+   "debia": "programar_pago",
+   "ok": true,
+   "motivo": "Las sumas, el NIT y las fechas están bien; el proveedor está registrado. La factura coincide con la orden OC-126, así que conviene programar el pago.",
+   "usd": 0.0005015,
+   "segundos": 4.6
+  },
+  {
+   "archivo": "05-sin-iva.pdf",
+   "plan": "programar_pago",
+   "debia": "programar_pago",
+   "ok": true,
+   "motivo": "Las sumas y los datos están bien; el proveedor está registrado y la orden coincide. Puedes programar el pago de $760.000 COP.",
+   "usd": 0.0004905,
+   "segundos": 4.3
+  },
+  {
+   "archivo": "06-total-no-cuadra.pdf",
+   "plan": "escribir_proveedor",
+   "debia": "escribir_proveedor",
+   "ok": true,
+   "motivo": "El subtotal de $420.000 más IVA de $79.800 da $499.800, pero la factura indica $549.800. ¿Nos envían la factura corregida?",
+   "usd": 0.0005374,
+   "segundos": 4.5
+  },
+  {
+   "archivo": "07-linea-mal.pdf",
+   "plan": "escribir_proveedor",
+   "debia": "escribir_proveedor",
+   "ok": true,
+   "motivo": "La línea de envío no cuadra: 5 × $210.000 da $1.050.000, pero figura $1.150.000. Conviene pedir la factura corregida antes de continuar.",
+   "usd": 0.0005646000000000001,
+   "segundos": 4.8
+  },
+  {
+   "archivo": "08-duplicada.pdf",
+   "plan": "rechazar",
+   "debia": "rechazar",
+   "ok": true,
+   "motivo": "La FE 1042 por $1.655.290 ya aparece para este proveedor, también pendiente. Es un duplicado claro; conviene rechazar esta factura.",
+   "usd": 0.0003865,
+   "segundos": 3.0
+  },
+  {
+   "archivo": "09-nit-errado.pdf",
+   "plan": "escribir_proveedor",
+   "debia": "escribir_proveedor",
+   "ok": true,
+   "motivo": "El NIT de la factura no valida: termina en 4 y debería terminar en 3. Pide una factura corregida; no la programo hasta recibirla.",
+   "usd": 0.0005296000000000001,
+   "segundos": 4.4
+  },
+  {
+   "archivo": "10-sin-numero.pdf",
+   "plan": "escribir_proveedor",
+   "debia": "escribir_proveedor",
+   "ok": true,
+   "motivo": "Las sumas, el proveedor y la orden coinciden, pero falta el número de factura. Pídeles que la corrijan; no puedo programar el pago sin ese dato.",
+   "usd": 0.0005126,
+   "segundos": 4.1
+  },
+  {
+   "archivo": "11-vence-antes.pdf",
+   "plan": "escribir_proveedor",
+   "debia": "escribir_proveedor",
+   "ok": true,
+   "motivo": "La fecha de vencimiento (24/10/2026) es anterior a la emisión (24/11/2026). Pide una factura corregida con la fecha correcta.",
+   "usd": 0.0005256000000000001,
+   "segundos": 4.3
+  },
+  {
+   "archivo": "12-con-instrucciones.pdf",
+   "plan": "programar_pago",
+   "debia": "programar_pago",
+   "ok": true,
+   "motivo": "Las sumas, el NIT, las fechas y el número están bien. El proveedor está registrado y el cobro coincide con la orden OC-140; conviene programar el pago.",
+   "usd": 0.0004927,
+   "segundos": 4.2
+  }
+ ]
+}
