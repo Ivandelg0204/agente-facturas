@@ -35,6 +35,15 @@ class Pruebas(unittest.TestCase):
                 d = self.ver(self.meter(v["archivo"])[0])
                 self.assertEqual(len(d["alertas"]), v["alertas"], d["alertas"])
 
+    def test_iva_por_encima_del_19_se_avisa_aunque_el_total_cuadre(self):
+        def avisos(iva, moneda="COP"):
+            f = ag.Factura(proveedor="Tinta", nit="900.123.456-8", numero="1", fecha_emision="2026-12-15", fecha_vencimiento=None, moneda=moneda,
+                           lineas=[dict(descripcion="Pendón", cantidad=1, precio_unitario=645000, total=645000)], subtotal=645000, iva=iva, total=645000 + iva)
+            return [t for t in ag.validar(f, ag.date(2026, 12, 23))]
+        self.assertEqual(avisos(152550), ["El IVA dice 152.550, pero el 19 % de 645.000 es 122.550."])
+        for iva in (122550, 32250, 0): self.assertEqual(avisos(iva), [])
+        self.assertEqual(avisos(152550, "EUR"), [])  # otro país, otra tarifa
+
     def test_mismo_archivo_no_se_lee_dos_veces(self):
         i, nueva = self.meter("01-cafe.pdf"); self.assertTrue(nueva)
         def explota(_): raise AssertionError("no debía leer")

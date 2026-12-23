@@ -191,6 +191,10 @@ def validar(f: Factura, hoy: date) -> list[str]:
     # sin subtotal impreso, las líneas pueden traer ya el IVA
     if None not in (base, f.total) and min(abs(base + iva + ajustes - f.total), abs(base + ajustes - f.total) if f.subtotal is None else 9e99) > TOLERANCIA:
         a.append(f"Subtotal más IVA{' y ajustes' if ajustes else ''} da {pesos(base + iva + ajustes)}, pero el total dice {pesos(f.total)}.")
+    # 19 % es la tarifa más alta en Colombia. Un IVA menor puede ser correcto: hay productos al 5 % y exentos
+    gravable = max((v for v in (f.subtotal, suma) if v is not None), default=None)
+    if gravable and f.moneda in (None, "COP") and iva > gravable * 0.19 + TOLERANCIA:
+        a.append(f"El IVA dice {pesos(iva)}, pero el 19 % de {pesos(gravable)} es {pesos(round(gravable * 0.19))}.")
     if f.total is not None and f.total <= 0:
         a.append("El total no es mayor que cero.")
     if f.fecha_emision and f.fecha_emision > hoy:
